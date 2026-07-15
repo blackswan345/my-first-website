@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kodec Academic Service — Thesis, Plagiarism &amp; Research Support</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root{
+    --ink: #1c2a24;
+    --paper: #f2ede2;
+    --paper-2: #e8e1d1;
+    --gold: #a9822f;
+    --gold-soft: #c9a95c;
+    --redline: #b23b3b;
+    --green-mark: #3f6b4a;
+    --line: rgba(28,42,36,0.16);
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+  }
+  ::selection{background:var(--gold-soft); color:#1c2a24;}
+
+  a{color:inherit;}
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+
+  /* subtle paper texture via layered gradients */
+  body{
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(169,130,47,0.05), transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(63,107,74,0.05), transparent 45%);
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(242,237,226,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 0;
+  }
+  .brand{
+    display:flex; align-items:baseline; gap:10px;
+    font-family:var(--serif); font-weight:600; font-size:1.25rem;
+    letter-spacing:0.01em;
+  }
+  .brand .mark{
+    font-family:var(--mono); font-size:0.7rem; color:var(--gold);
+    border:1px solid var(--gold); padding:2px 6px; border-radius:2px;
+    letter-spacing:0.08em;
+  }
+  nav.links{display:flex; gap:28px; font-size:0.92rem; font-weight:500;}
+  nav.links a{text-decoration:none; opacity:0.75; transition:opacity .2s;}
+  nav.links a:hover{opacity:1;}
+  .nav-cta{
+    display:flex; align-items:center; gap:8px;
+    background:var(--green-mark); color:#f2ede2;
+    padding:10px 18px; border-radius:3px; text-decoration:none;
+    font-size:0.88rem; font-weight:600;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .nav-cta:hover{transform:translateY(-1px); box-shadow:0 4px 14px rgba(63,107,74,0.35);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 88px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.15fr 1fr; gap:56px; align-items:center;}
+  .eyebrow{
+    font-family:var(--mono); font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:18px; display:block;
+  }
+  h1{
+    font-family:var(--serif); font-weight:600;
+    font-size:clamp(2.3rem, 4vw, 3.4rem);
+    line-height:1.08; margin:0 0 22px; letter-spacing:-0.01em;
+  }
+  h1 .redact{position:relative; white-space:nowrap;}
+  h1 .redact del{
+    color:var(--redline); text-decoration:none; opacity:0.55;
+    text-decoration:line-through; text-decoration-color:var(--redline); text-decoration-thickness:2px;
+  }
+  h1 .redact ins{
+    text-decoration:none; color:var(--green-mark); font-style:normal;
+  }
+  .hero p.lead{
+    font-size:1.08rem; max-width:46ch; opacity:0.85; margin:0 0 34px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--ink); color:var(--paper);
+    padding:14px 24px; border-radius:3px; text-decoration:none;
+    font-weight:600; font-size:0.95rem;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid var(--line); padding:14px 24px; border-radius:3px;
+    text-decoration:none; font-weight:600; font-size:0.95rem; color:var(--ink);
+    transition:background .15s ease;
+  }
+  .btn-ghost:hover{background:var(--paper-2);}
+
+  /* SIGNATURE: manuscript redline card */
+  .manuscript{
+    background:#fbf9f3; border:1px solid var(--line); border-radius:4px;
+    padding:30px 30px 24px; box-shadow:0 18px 40px -20px rgba(28,42,36,0.35);
+    transform:rotate(0.6deg);
+    font-family:var(--serif);
+  }
+  .manuscript-head{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:#7a7062; margin-bottom:18px;
+    border-bottom:1px dashed var(--line); padding-bottom:12px;
+  }
+  .manuscript p{margin:0 0 14px; font-size:0.98rem; line-height:1.75; color:#2a2a26;}
+  .manuscript del{color:var(--redline); text-decoration-color:var(--redline);}
+  .manuscript ins{color:var(--green-mark); text-decoration:none; background:rgba(63,107,74,0.08); padding:0 2px;}
+  .manuscript .score{
+    margin-top:20px; display:flex; align-items:center; gap:12px;
+    font-family:var(--sans); font-size:0.82rem;
+  }
+  .score-bar{flex:1; height:6px; background:#e6dfcd; border-radius:3px; overflow:hidden;}
+  .score-bar span{display:block; height:100%; width:2%; background:var(--green-mark); border-radius:3px;}
+  .score-label{font-weight:700; color:var(--green-mark);}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{
+    padding:26px 0; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px;
+    font-family:var(--mono); font-size:0.78rem; color:#5c5748; letter-spacing:0.02em;
+  }
+
+  /* ---------- SERVICES ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:60ch; margin-bottom:54px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{
+    font-family:var(--serif); font-size:clamp(1.8rem,3vw,2.4rem); margin:0 0 14px; font-weight:600;
+  }
+  .section-head p{opacity:0.78; margin:0; font-size:1.02rem;}
+
+  .services{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .service{
+    background:var(--paper); padding:34px 30px; position:relative;
+    transition:background .2s ease;
+  }
+  .service:hover{background:#fbf9f0;}
+  .service .num{
+    font-family:var(--mono); font-size:0.75rem; color:var(--gold); letter-spacing:0.06em;
+  }
+  .service h3{
+    font-family:var(--serif); font-size:1.2rem; margin:14px 0 10px; font-weight:600;
+  }
+  .service p{font-size:0.92rem; opacity:0.78; margin:0;}
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--ink); color:var(--paper);}
+  .process .section-head p{opacity:0.7;}
+  .process .section-head h2, .process .eyebrow{color:var(--paper);}
+  .process .eyebrow{color:var(--gold-soft);}
+  .steps{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    counter-reset:step;
+    border-top:1px solid rgba(242,237,226,0.15);
+  }
+  .step{
+    padding:28px 26px 0; border-right:1px solid rgba(242,237,226,0.15);
+    position:relative; min-height:170px;
+  }
+  .step:last-child{border-right:none;}
+  .step::before{
+    counter-increment:step;
+    content: counter(step, decimal-leading-zero);
+    font-family:var(--mono); font-size:0.78rem; color:var(--gold-soft);
+    display:block; margin-bottom:14px;
+  }
+  .step h4{font-family:var(--serif); font-size:1.05rem; margin:0 0 8px; font-weight:600;}
+  .step p{font-size:0.88rem; opacity:0.72; margin:0;}
+
+  /* ---------- WHY / STATS ---------- */
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:34px;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:44px 0;
+  }
+  .stat .figure{
+    font-family:var(--serif); font-size:2.1rem; font-weight:600; color:var(--gold);
+  }
+  .stat .label{font-size:0.85rem; opacity:0.7; margin-top:4px;}
+
+  /* ---------- TESTIMONIAL-ish quote ---------- */
+  .quote-block{
+    max-width:70ch; margin:0 auto; text-align:center; padding:90px 32px;
+  }
+  .quote-block blockquote{
+    font-family:var(--serif); font-size:1.5rem; line-height:1.5; margin:0 0 20px; font-style:italic;
+  }
+  .quote-block cite{font-style:normal; font-size:0.85rem; opacity:0.65; font-family:var(--mono);}
+
+  /* ---------- FINAL CTA ---------- */
+  .cta-final{
+    background:var(--paper-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    text-align:center; padding:90px 32px;
+  }
+  .cta-final h2{
+    font-family:var(--serif); font-size:clamp(1.8rem,3.4vw,2.6rem); margin:0 0 16px; font-weight:600;
+  }
+  .cta-final p{max-width:52ch; margin:0 auto 34px; opacity:0.8;}
+  .whatsapp-btn{
+    display:inline-flex; align-items:center; gap:12px;
+    background:var(--green-mark); color:#f2ede2;
+    padding:16px 30px; border-radius:4px; text-decoration:none;
+    font-weight:700; font-size:1rem;
+    box-shadow:0 14px 30px -12px rgba(63,107,74,0.55);
+    transition:transform .15s ease;
+  }
+  .whatsapp-btn:hover{transform:translateY(-2px);}
+  .whatsapp-btn svg{width:22px; height:22px; fill:#f2ede2;}
+
+  footer{
+    padding:44px 0; font-size:0.82rem; opacity:0.65;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  }
+
+  /* Floating WhatsApp button */
+  .wa-float{
+    position:fixed; bottom:26px; right:26px; z-index:60;
+    background:var(--green-mark); color:#f2ede2;
+    width:60px; height:60px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px -8px rgba(63,107,74,0.6);
+    text-decoration:none;
+    animation:float-pulse 2.8s ease-in-out infinite;
+  }
+  .wa-float svg{width:28px; height:28px; fill:#f2ede2;}
+  @keyframes float-pulse{
+    0%,100%{box-shadow:0 10px 26px -8px rgba(63,107,74,0.6);}
+    50%{box-shadow:0 10px 34px -6px rgba(63,107,74,0.85);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .wa-float{animation:none;}
+    *{scroll-behavior:auto !important;}
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold); outline-offset:3px;
+  }
+
+  @media (max-width: 900px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .services{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .stats{grid-template-columns:1fr 1fr;}
+    nav.links{display:none;}
+  }
+  @media (max-width: 520px){
+    .steps{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr;}
+    .step{border-right:none; border-bottom:1px solid rgba(242,237,226,0.15); padding-bottom:24px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">Kodec <span class="mark">ACADEMIC</span></div>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/923098513497?text=Hi%20Kodec%20Academic%20Service%2C%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener">
+      WhatsApp Us
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Kodec Academic Service</span>
+      <h1>From <span class="redact"><del>flagged</del> <ins>original</ins></span> — we edit the record, not just the wording.</h1>
+      <p class="lead">Plagiarism removal, thesis writing support, reports, synopses, and proposals for PhD and Master's candidates — handled by editors who read your field, not just your file.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="https://wa.me/923098513497?text=Hi%20Kodec%20Academic%20Service%2C%20I%20need%20help%20with%20my%20thesis%2Fassignment." target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.24 0 4.35.87 5.94 2.46a8.3 8.3 0 0 1 2.45 5.92c0 4.61-3.75 8.36-8.36 8.36a8.4 8.4 0 0 1-4.26-1.16l-.3-.18-3.14.82.84-3.06-.2-.32a8.3 8.3 0 0 1-1.28-4.42c0-4.61 3.76-8.36 8.31-8.36 0 0 0 0 0 0z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a class="btn-ghost" href="#services">See services</a>
+      </div>
+    </div>
+
+    <div class="manuscript">
+      <div class="manuscript-head">
+        <span>similarity_report.docx</span>
+        <span>tracked changes: on</span>
+      </div>
+      <p>The <del>proposed model demonstrates significant improvements over baseline methods</del> <ins>revised framework outperforms the reference approaches across all tested conditions</ins>, consistent with prior findings in the domain.</p>
+      <p>Chapter 3 restructured — citations verified against original sources — <ins>paraphrase integrity confirmed</ins>.</p>
+      <div class="score">
+        <div class="score-bar"><span></span></div>
+        <span class="score-label">2% similarity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust wrap">
+  <span>PHD &amp; MS CANDIDATES SUPPORTED ACROSS ENGINEERING, SOCIAL SCIENCE &amp; BUSINESS</span>
+  <span>TURNITIN &amp; IRUCHECK COMPATIBLE REPORTS</span>
+  <span>CONFIDENTIAL HANDLING</span>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we handle</span>
+      <h2>One editor, every stage of the paper trail</h2>
+      <p>Each service is scoped to your submission requirements — university format, supervisor comments, and citation style included.</p>
+    </div>
+
+    <div class="services">
+      <div class="service">
+        <span class="num">01</span>
+        <h3>Plagiarism removal &amp; paraphrasing</h3>
+        <p>Line-by-line rewriting that preserves meaning and citations while bringing similarity scores within your university's threshold.</p>
+      </div>
+      <div class="service">
+        <span class="num">02</span>
+        <h3>PhD thesis support</h3>
+        <p>Chapter structuring, literature review tightening, methodology clarity, and defense-ready formatting.</p>
+      </div>
+      <div class="service">
+        <span class="num">03</span>
+        <h3>Master's thesis support</h3>
+        <p>End-to-end guidance from proposal to final draft, aligned with your supervisor's feedback cycle.</p>
+      </div>
+      <div class="service">
+        <span class="num">04</span>
+        <h3>Reports &amp; assignments</h3>
+        <p>Course reports and assignments written or refined to rubric, with proper referencing and formatting.</p>
+      </div>
+      <div class="service">
+        <span class="num">05</span>
+        <h3>Synopsis writing</h3>
+        <p>Concise, committee-ready synopses that frame your research problem and contribution clearly.</p>
+      </div>
+      <div class="service">
+        <span class="num">06</span>
+        <h3>Research proposals</h3>
+        <p>Proposal documents built around a defensible methodology and realistic scope for approval boards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Four steps, no surprises</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h4>Send your file</h4>
+        <p>Share your document and requirements over WhatsApp — no forms, no sign-up.</p>
+      </div>
+      <div class="step">
+        <h4>Get a scope &amp; quote</h4>
+        <p>We review the file and confirm turnaround time and cost before any work begins.</p>
+      </div>
+      <div class="step">
+        <h4>Editing &amp; drafting</h4>
+        <p>Your editor works chapter by chapter, matching your citation style and format.</p>
+      </div>
+      <div class="step">
+        <h4>Delivery &amp; report</h4>
+        <p>You receive the final document plus a similarity report where applicable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat">
+      <div class="figure">3</div>
+      <div class="label">Academic disciplines regularly served</div>
+    </div>
+    <div class="stat">
+      <div class="figure">24–72h</div>
+      <div class="label">Typical turnaround for chapter revisions</div>
+    </div>
+    <div class="stat">
+      <div class="figure">100%</div>
+      <div class="label">Documents returned with tracked changes</div>
+    </div>
+    <div class="stat">
+      <div class="figure">1:1</div>
+      <div class="label">Direct WhatsApp line to your editor</div>
+    </div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="quote-block">
+    <blockquote>"A similarity score is a symptom. We fix the sentence, not just the score."</blockquote>
+    <cite>— Kodec Academic Service, editorial note</cite>
+  </div>
+</section>
+
+<section class="cta-final" id="contact">
+  <h2>Send your thesis chapter. We'll tell you what it needs.</h2>
+  <p>Message us on WhatsApp with your document type and deadline — you'll get a direct reply, not an auto-responder.</p>
+  <a class="whatsapp-btn" href="https://wa.me/923098513497?text=Hi%20Kodec%20Academic%20Service%2C%20I%27d%20like%20help%20with%20my%20thesis%2Freport%2Fproposal.%20Deadline%3A%20" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.24 0 4.35.87 5.94 2.46a8.3 8.3 0 0 1 2.45 5.92c0 4.61-3.75 8.36-8.36 8.36a8.4 8.4 0 0 1-4.26-1.16l-.3-.18-3.14.82.84-3.06-.2-.32a8.3 8.3 0 0 1-1.28-4.42c0-4.61 3.76-8.36 8.31-8.36 0 0 0 0 0 0z"/></svg>
+    Message +92 309 8513497
+  </a>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 Kodec Academic Service</span>
+  <span>All work is intended as editorial &amp; writing support in line with your institution's academic integrity policy.</span>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923098513497?text=Hi%20Kodec%20Academic%20Service%2C%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.24 0 4.35.87 5.94 2.46a8.3 8.3 0 0 1 2.45 5.92c0 4.61-3.75 8.36-8.36 8.36a8.4 8.4 0 0 1-4.26-1.16l-.3-.18-3.14.82.84-3.06-.2-.32a8.3 8.3 0 0 1-1.28-4.42c0-4.61 3.76-8.36 8.31-8.36 0 0 0 0 0z"/></svg>
+</a>
+
+</body>
+</html>
